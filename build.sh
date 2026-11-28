@@ -46,5 +46,8 @@ echo "==> built $OUT/visualizer.apk"
 if [ "${1:-}" = "install" ]; then
   adb install -r "$OUT/visualizer.apk"
   adb shell pm grant "$PKG" android.permission.RECORD_AUDIO
+  # Notification-listener access lets the app read Spotify's (etc.) now-playing info
+  adb shell cmd notification allow_listener "$PKG/$PKG.NowPlayingService"
+  adb shell am force-stop "$PKG"
   adb shell am start -n "$PKG/.MainActivity"
 fi
