@@ -1,4 +1,4 @@
-# wmp-vizualizer-firetv
+# wmp-visualizer-firetv
 
 A music visualizer for Fire TV, inspired by the classic desktop media player visualizations. It reacts to **whatever is playing on the TV** (Spotify included) by tapping the global audio output mix with Android's `Visualizer` API on audio session 0. There's no Spotify API involved.
 
