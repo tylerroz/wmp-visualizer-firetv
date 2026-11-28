@@ -14,8 +14,9 @@ PKG=com.tylerroz.visualizer
 
 rm -rf "$OUT" && mkdir -p "$OUT/classes" "$OUT/dex"
 
-echo "==> aapt2 link"
-"$BT/aapt2" link -o "$OUT/base.apk" -I "$PLATFORM" --manifest AndroidManifest.xml -A assets
+echo "==> aapt2 compile + link"
+"$BT/aapt2" compile --dir res -o "$OUT/res.zip"
+"$BT/aapt2" link -o "$OUT/base.apk" -I "$PLATFORM" --manifest AndroidManifest.xml -A assets "$OUT/res.zip"
 
 echo "==> javac"
 javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 \
