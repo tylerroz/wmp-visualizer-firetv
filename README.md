@@ -26,8 +26,46 @@ Tested on a Fire OS 7.0 (Android 9) TV with a Mali-G52 GPU.
 You need the Android command-line tools (`platforms;android-30`, `build-tools;36.0.0`) and a JDK. Gradle isn't used.
 
 ```sh
-./build.sh            # build build/visualizer.apk
-adb connect <tv-ip>:5555
-./build.sh install    # build, install, grant permissions, launch
-adb logcat -s Visualizer
+./build.sh
+```
+
+This produces **`build/visualizer.apk`**, the signed APK that gets installed on the TV. The other `.apk` files in `build/` (`base`, `unsigned`, `aligned`) are intermediate build steps.
+
+## Deploy to a Fire TV
+
+Enable ADB debugging on the TV (Settings → My Fire TV → Developer options), then connect from your computer:
+
+```sh
+adb connect <tv-ip>:5555        # accept the prompt on the TV the first time
+```
+
+**One step:** build, install, grant permissions and launch:
+
+```sh
+./build.sh install
+```
+
+**Or manually**, with the same commands `build.sh install` runs:
+
+```sh
+# Install (or update)
+adb install -r build/visualizer.apk
+
+# Allow audio capture of the TV's output mix
+adb shell pm grant com.tylerroz.visualizer android.permission.RECORD_AUDIO
+
+# Allow reading the now-playing track (title, artist, album art)
+adb shell cmd notification allow_listener com.tylerroz.visualizer/com.tylerroz.visualizer.NowPlayingService
+
+# Launch
+adb shell am start -n com.tylerroz.visualizer/.MainActivity
+```
+
+On the TV, the app is under **Apps** (Your Apps & Channels) as "Visualizer". The Fire TV launcher never uses the rectangular banner for sideloaded apps; Appstore installs get their tile art from Amazon. On this TV the sideloaded tile currently shows a generic Android icon.
+
+Useful extras:
+
+```sh
+adb logcat -s Visualizer                    # app logs
+adb uninstall com.tylerroz.visualizer       # remove from the TV
 ```

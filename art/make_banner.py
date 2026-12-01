@@ -10,7 +10,7 @@ Outputs:
   <out_dir>/banner-1280x720.png   master (also usable as Appstore background art)
   <out_dir>/banner.png            320x180 launcher banner
   <out_dir>/icon-512.png          square app icon master (Appstore icon size)
-  <out_dir>/mipmap-*/ic_launcher.png  launcher icons per density
+  <out_dir>/drawable-*/ic_launcher.png  launcher icons per density
 """
 import colorsys
 import math
@@ -162,7 +162,7 @@ def main():
     icon = icon.resize((512, 512), Image.LANCZOS)
     icon.save(os.path.join(out_dir, "icon-512.png"), optimize=True)
     for density, px in ICON_SIZES.items():
-        d = os.path.join(out_dir, "mipmap-" + density)
+        d = os.path.join(out_dir, "drawable-" + density)
         os.makedirs(d, exist_ok=True)
         icon.resize((px, px), Image.LANCZOS).save(os.path.join(d, "ic_launcher.png"), optimize=True)
 
@@ -170,7 +170,7 @@ def main():
     master = os.path.join(out_dir, "banner-1280x720.png")
     img.save(master, optimize=True)
     img.resize((320, 180), Image.LANCZOS).save(os.path.join(out_dir, "banner.png"), optimize=True)
-    print("wrote banner-1280x720.png, banner.png, icon-512.png and mipmap-*/ic_launcher.png to", out_dir)
+    print("wrote banner-1280x720.png, banner.png, icon-512.png and drawable-*/ic_launcher.png to", out_dir)
 
 
 if __name__ == "__main__":
